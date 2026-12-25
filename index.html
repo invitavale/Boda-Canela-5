@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="kraft-activo">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,26 +24,17 @@
     <meta name="twitter:image" content="https://invitavale.com/Boda-Canela-5/og-portada.jpg?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://i.ibb.co" crossorigin>
     <link rel="preload" as="image" href="foto0.jpg">
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@600&family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="ccs-2.css?v=20261224">
+    <link rel="stylesheet" href="entrada-kraft.css?v=1">
     <link rel="stylesheet" href="regalo-modal.css?v=2">
 </head>
 <body data-iv-fecha="2027-12-31T10:00:00-04:00">
-    <!-- Modal de Bienvenida -->
-    <div id="welcomeModal" class="modal-overlay">
-        <div class="modal-content welcome-hero">
-            <div class="welcome-date">31·12·2027</div>
-            <h1 class="welcome-heading">Bienvenidos a la invitación de<br class="welcome-break" />
-                <span class="names">Fulano</span> <span class="ampersand">&</span> <span class="names">Fulana</span>
-            </h1>
-            <p class="welcome-subtitle">La música de fondo es parte de la experiencia</p>
-            <div class="modal-buttons">
-                <button id="enterWithMusic" class="btn-wedding">Ingresar con música</button>
-                <button id="enterWithoutMusic" class="btn-wedding" style="background:linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)));">Ingresar sin música</button>
-            </div>
-        </div>
+    <!-- Entrada animada: regalo de papel y cordel (entrada-kraft.js). Los textos se cambian en CONFIG -->
+    <div id="introVideo" class="intro-video kraft">
+        <canvas id="kraftLienzo" aria-hidden="true"></canvas>
+        <button id="kraftAbrir" type="button" aria-label="Toca para abrir la invitación de Fulano y Fulana">Toca para desatar</button>
     </div>
 
     <!-- Reproductor de música -->
@@ -105,7 +96,13 @@
                 </div>
                 <!-- Lado derecho: imagen sin efecto -->
                 <div class="hero-right">
-                    <img src="https://i.ibb.co/ymd6Np2s/2.png" alt="Portada lateral derecha" loading="lazy" decoding="async" fetchpriority="low" />
+                    <div class="portada-texto">
+                        <p class="p-ini" aria-hidden="true">F &amp; F</p>
+                        <p class="p-peq">Nuestra boda</p>
+                        <h1 class="p-nom">Fulano &amp; Fulana</h1>
+                        <p class="p-fec">31 · 12 · 2027</p>
+                        <p class="p-fra">Todos somos mortales,<br>hasta el primer beso<br>y la segunda copa de vino</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -347,7 +344,8 @@
         </div>
     </footer>
 
-    <script src="java2.js?v=20261224"></script>
+    <script src="java2.js?v=20261225"></script>
+    <script src="entrada-kraft.js?v=1" onerror="document.getElementById('introVideo').remove();document.documentElement.classList.remove('kraft-activo')"></script>
     <script src="regalo-modal.js?v=2"></script>
     <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>

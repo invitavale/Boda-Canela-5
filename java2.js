@@ -10,36 +10,28 @@ let enableMusic = false;
 document.addEventListener('DOMContentLoaded', function() {
     initializeCountdown();
     initializeCarousel();
-    initializeModal();
+    initializeEntrada();
     initializeParallax();
     loadYouTubeAPI(); // Se precarga desde el inicio (no en el click) para que
                        // playVideo() pueda ejecutarse de forma síncrona dentro
                        // del gesto del usuario. Esto es lo que exige iOS Safari.
 });
 
-// Modal de bienvenida
-function initializeModal() {
-    const enterWithMusic = document.getElementById('enterWithMusic');
-    const enterWithoutMusic = document.getElementById('enterWithoutMusic');
-    const modal = document.getElementById('welcomeModal');
-
-    enterWithMusic.addEventListener('click', function() {
+// Entrada animada (entrada-kraft.js): el mismo toque que abre el regalo arranca la
+// música. playVideo() se llama dentro del toque, que es lo que exige iPhone;
+// por eso el player se precarga desde el inicio.
+function initializeEntrada() {
+    const intro = document.getElementById('introVideo');
+    if (!intro) return;
+    intro.addEventListener('kraft:abre', () => {
         enableMusic = true;
-        modal.style.display = 'none';
-        document.getElementById('musicPlayer').style.display = 'block';
-
-        // El player ya existe (se precargó en DOMContentLoaded), así que
-        // playVideo() se llama de inmediato, dentro del mismo tick del click.
-        // Eso es lo que iOS necesita para no bloquear el audio.
         if (playerReady && player) {
             player.unMute();
             player.setVolume(100);
             player.playVideo();
             isPlaying = true;
             updateMusicIcon();
-            // En iOS/Safari a veces el primer playVideo() no arranca el audio
-            // aunque sí "conecta" el gesto; reintentamos una vez, todavía
-            // dentro del mismo ciclo de interacción del usuario.
+            // En iPhone a veces el primer playVideo() no arranca: se reintenta una vez.
             setTimeout(() => {
                 if (player && typeof player.getPlayerState === 'function' && player.getPlayerState() !== 1) {
                     player.unMute();
@@ -47,13 +39,13 @@ function initializeModal() {
                 }
             }, 300);
         }
-        // Si el player todavía no está listo (conexión lenta), onPlayerReady
-        // se encarga de reproducir apenas termine de inicializar.
+        // Si el player aún no está listo (conexión lenta), onPlayerReady lo reproduce.
     });
-
-    enterWithoutMusic.addEventListener('click', function() {
-        enableMusic = false;
-        modal.style.display = 'none';
+    intro.addEventListener('kraft:fin', () => {
+        intro.remove();
+        document.documentElement.classList.remove('kraft-activo');
+        const musicPlayer = document.getElementById('musicPlayer');
+        if (musicPlayer) musicPlayer.style.display = 'block';
     });
 }
 
@@ -101,7 +93,6 @@ function onPlayerReady(event) {
     // player terminara de inicializar (ej. conexión lenta). Lo reproducimos
     // apenas esté listo.
     if (enableMusic && !isPlaying) {
-        document.getElementById('musicPlayer').style.display = 'block';
         event.target.unMute();
         event.target.setVolume(100);
         event.target.playVideo();
